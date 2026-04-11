@@ -35,7 +35,7 @@ class EditorProgram(Program):
 					self.interface.set_pixel(coordinates + Vec2(x, y), material)
 	
 	def update(self, surface: pg.surface.Surface, pdi: Passdowninfo):
-		if Program.mouse_in_panel(surface, pdi):
+		if Program.mouse_in_panel(surface, pdi): 
 			click = Program.get_relative_mouse_pos(pdi)
 			self.hover_position = click
 			if pg.mouse.get_pressed()[0]:
@@ -68,10 +68,14 @@ class EditorProgram(Program):
 							self.last_click = self.first_click
 							self.first_click = None
 
-
-
-					else: self.last_click = None
-			else: self.last_click = None
+					else: 
+						self.last_click = None
+				else:
+					self.hover_position = None
+					self.last_click = None
+					self.first_click = None
+			else: 
+				self.last_click = None
 		else:
 			self.hover_position = None
 			self.last_click = None

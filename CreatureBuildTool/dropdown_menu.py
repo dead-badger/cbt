@@ -43,6 +43,10 @@ class DropDownMenuProgram(Program):
 
 	# CreatureBuildTool/dropdown_menu.py : DropDownMenuProgram.update
 	def update(self, surface: pg.surface.Surface, pdi: Passdowninfo):
+
+		grabbed_window = pg.window.get_grabbed_window()
+		grabbed_window_id = None if not grabbed_window else grabbed_window.id
+
 		# Check if the mouse is in the bounds of the true size and the give variable
 		relative_pos = Program.get_relative_mouse_pos(pdi)
 		in_bound = relative_pos.x >= -self.give and relative_pos.y >= -self.give and relative_pos.x <= self.true_size.x + self.give and relative_pos.y <= self.true_size.y + self.give
@@ -79,7 +83,7 @@ class DropDownMenuProgram(Program):
 		else:
 			self.hover_index = -1
 			
-		if pg.mouse.get_just_released()[0] and self.clicked:
+		if pg.mouse.get_just_released()[0] and self.clicked and grabbed_window_id == self.interface.window_id:
 			# Unfocus the mouse and unmark as clicked
 			self.interface.release_focus(self.ID)
 			self.clicked = False
@@ -141,11 +145,11 @@ class DropDownMenuProgram(Program):
 			
 
 class DropDownMenu(FloatingPanel):
-	def __init__(self, position: Vec2, 			# Global position of the panel
-					size: Vec2, 					# Size of the floating panel
+	def __init__(self, position: Vec2, 														# Global position of the panel
+					size: Vec2, 															# Size of the floating panel
 					interface: Interface,
-					options: dict[str, Callable[[],None]|None],			# List of options linked to functions to call on click
-					masks: list[tuple[int|float, int|float, int|float, int|float]] = [], # does something
+					options: dict[str, Callable[[],None]|None],								# List of options linked to functions to call on click
+					masks: list[tuple[int|float, int|float, int|float, int|float]] = [], 	# does something
 					):
 		super().__init__(position, size, interface)
 		# Create and pass the parameters down for a DropDownMenu processor

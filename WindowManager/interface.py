@@ -11,3 +11,4 @@ class Interface:
 	close_floater : 		Callable[[int], bool]
 	create_floater : 		Callable[[Any], None]
 	quit_window : 			Callable[[], None]
+	window_id:				int

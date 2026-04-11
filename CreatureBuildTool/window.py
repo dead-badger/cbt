@@ -24,10 +24,10 @@ class MainWindow(window.Window):
 	def __init__(self, width:int=500, height:int=500):
 		super().__init__(width, height)
 		# Set the title of the window to design tool
-		pygame.display.set_caption("DT")
+		self.win.title = "DT"
 		# Set the icon (the image at the top left of the window)
 		icon = pygame.image.load("CreatureBuildTool/assets/icon.ico")
-		pygame.display.set_icon(icon)
+		self.win.set_icon(icon)
 
 		
 		self.editor = Core()
@@ -39,6 +39,7 @@ class MainWindow(window.Window):
 			self.close_floater,
 			self.add_floating_panel,
 			self.quit,
+			self.win.id,
 			self.editor.get_pixel, 
 			self.editor.get_material,
 			self.editor.set_pixel, 

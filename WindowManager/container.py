@@ -133,9 +133,11 @@ class Container[Div:Divider](Panel):
 				# Check if the divider position needs to be moved forward and consult the bound variable to check if it needs to move back
 				
 				if child.get_pos(surface) < last_valid_position or bound:#type:ignore
+					# * Move forward or backwards :sob:
 					# Move the divider position
 					child.set_pos(last_valid_position, surface)#type:ignore
 				if child.get_pos(surface) > upper_bound:#type:ignore
+					# * Move back
 					child.set_pos(upper_bound, surface)#type:ignore
 				
 				# Add the divider position to the array
